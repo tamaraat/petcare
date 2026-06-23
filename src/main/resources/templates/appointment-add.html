@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Add Appointment</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="/">Home</a>
+  <a href="/my-pets">My Pets</a>
+  <a href="/pets/add">Add Pet</a>
+  <a href="/my-appointments">My Appointments</a>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <h1>Add Appointment</h1>
+
+    <form th:action="@{/appointments/add}"
+          th:object="${appointmentAddBindingModel}"
+          method="post">
+
+      <label>Pet:</label>
+      <select th:field="*{petId}">
+        <option th:each="pet : ${pets}"
+                th:value="${pet.id}"
+                th:text="${pet.name}">
+        </option>
+      </select>
+
+      <label>Date:</label>
+      <input type="date" th:field="*{appointmentDate}">
+
+      <label>Service:</label>
+      <input type="text" th:field="*{serviceType}">
+
+      <label>Notes:</label>
+      <input type="text" th:field="*{notes}">
+
+      <button type="submit">Save Appointment</button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

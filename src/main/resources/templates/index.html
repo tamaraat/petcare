@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>PetCare</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+
+    <span th:if="${loggedIn}">
+        <a href="/my-pets">My Pets</a>
+        <a href="/appointments/add">Add Appointment</a>
+        <a href="/my-appointments">My Appointments</a>
+    </span>
+</nav>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>PetCare Booking App</h1>
+
+        <div th:if="${loggedIn}">
+            <h2>
+                Welcome,
+                <span th:text="${username}"></span>!
+            </h2>
+
+            <p>
+                Manage your pets and appointments.
+            </p>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+
+        <div th:unless="${loggedIn}">
+            <p>Book care appointments for your pets easily.</p>
+
+            <a class="btn" href="/login">Login</a>
+            <a class="btn" href="/register">Register</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

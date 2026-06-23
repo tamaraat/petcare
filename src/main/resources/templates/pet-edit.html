@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Pet</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="/">Home</a>
+  <a href="/my-pets">My Pets</a>
+  <a href="/pets/add">Add Pet</a>
+  <a href="/appointments/add">Add Appointment</a>
+  <a href="/my-appointments">My Appointments</a>
+</nav>
+
+<div class="container">
+  <div class="card">
+
+    <h1>Edit Pet</h1>
+
+    <form th:action="@{/pets/edit/{id}(id=${petId})}"
+          method="post"
+          th:object="${petEditBindingModel}">
+
+      <label>Name:</label>
+      <input type="text" th:field="*{name}">
+
+      <label>Type:</label>
+      <select th:field="*{type}">
+        <option th:each="t : ${petTypes}"
+                th:value="${t}"
+                th:text="${t}">
+        </option>
+      </select>
+
+      <label>Age:</label>
+      <input type="number" th:field="*{age}">
+
+      <label>Breed:</label>
+      <input type="text" th:field="*{breed}">
+
+      <button type="submit">Save Changes</button>
+
+    </form>
+
+    <br>
+
+    <a class="btn" href="/my-pets">Back to My Pets</a>
+
+  </div>
+</div>
+
+</body>
+</html>

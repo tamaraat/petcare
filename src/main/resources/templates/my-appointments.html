@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>My Appointments</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="/">Home</a>
+  <a href="/my-pets">My Pets</a>
+  <a href="/pets/add">Add Pet</a>
+  <a href="/appointments/add">Add Appointment</a>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <h1>My Appointments</h1>
+
+    <table>
+      <tr>
+        <th>Pet</th>
+        <th>Date</th>
+        <th>Service</th>
+        <th>Notes</th>
+        <th>Actions</th>
+      </tr>
+
+      <tr th:each="a : ${appointments}">
+        <td th:text="${a.pet.name}"></td>
+        <td th:text="${a.appointmentDate}"></td>
+        <td th:text="${a.serviceType}"></td>
+        <td th:text="${a.notes}"></td>
+        <td>
+          <form th:action="@{/appointments/delete/{id}(id=${a.id})}" method="post">
+            <button class="delete-btn" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>

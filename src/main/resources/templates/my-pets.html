@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>My Pets</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="/">Home</a>
+  <a href="/pets/add">Add Pet</a>
+  <a href="/appointments/add">Add Appointment</a>
+  <a href="/my-appointments">My Appointments</a>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <h1>My Pets</h1>
+
+    <div th:if="${#lists.isEmpty(pets)}">
+      <p>You have no pets yet.</p>
+      <a class="btn" href="/pets/add">Add Your First Pet</a>
+    </div>
+
+    <table th:unless="${#lists.isEmpty(pets)}">
+      <thead>
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Age</th>
+        <th>Breed</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr th:each="pet : ${pets}">
+        <td th:text="${pet.name}"></td>
+        <td th:text="${pet.type}"></td>
+        <td th:text="${pet.age}"></td>
+        <td th:text="${pet.breed}"></td>
+        <td>
+          <a class="btn edit-btn" th:href="@{/pets/edit/{id}(id=${pet.id})}">Edit</a>
+
+          <form th:action="@{/pets/delete/{id}(id=${pet.id})}" method="post" style="display:inline;">
+            <button class="delete-btn" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>
